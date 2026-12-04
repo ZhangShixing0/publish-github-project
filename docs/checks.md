@@ -79,6 +79,8 @@ node skills/publish-github-project/scripts/check_readme_browser.cjs https://gith
 
 打开 `desktop-readme.png` 和 `mobile-readme.png` 比较桌面与手机触控模拟，再读 `report.json` 确认语言切换、封面和文字入口各自的点击结果。缺少入口、封面只链接图片或外部主机未获准时，检查可说明原因并返回部分结果。退出码 0 包含完成与部分完成，逐项状态以报告为准；点击失败或执行错误返回 1。要验证演示内的按钮或筛选，还需操作相应控件并核对可见变化。
 
+想检查演示里的交互，可以参考一次包含筛选操作的历史运行。[入口报告](examples/xhs-radar/report.json) · [筛选前后记录](examples/xhs-radar/demo-check.json) · [复现脚本](../examples/xhs-radar/check-demo.cjs)
+
 ## 本地发布方案
 
 在大幅改写 README 或替换素材前，记录原有内容与本次任务范围。方案和基线保存到目标仓库之外，避免发布本地素材路径或私有原文：

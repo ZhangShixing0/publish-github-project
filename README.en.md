@@ -8,7 +8,7 @@
 
 **Turn working code into a GitHub project people can understand and use.**
 
-[Why](#the-problem) · [Deliverables](#what-you-get) · [Workflow](#workflow) · [Start](#quick-start) · [See the browser check](#checking-the-xhs-radar-readme)
+[Why](#the-problem) · [Deliverables](#what-you-get) · [Workflow](#workflow) · [Start](#quick-start) · [See the release check](#check-this-repository-after-publication)
 
 [![Version 0.3.0](docs/badges/version.svg)](CHANGELOG.md)
 [![Codex Skill](docs/badges/codex.svg)](skills/publish-github-project/SKILL.md)
@@ -89,21 +89,6 @@ If a skill with the same name is already installed, compare and back up personal
 
 ### 2. Choose your task
 
-**Test a published README as a visitor**
-
-```text
-Use $publish-github-project to check https://github.com/ZhangShixing0/xhs-radar.
-Open the README on desktop and in a mobile touch viewport. Click the language
-switch, the cover and the demo text link. Show me both screenshots, where each
-click landed and anything you couldn't verify.
-```
-
-To run the same check from the repository root, replace the URL with your public repository. The command prints the location of the screenshots and JSON report.
-
-```shell
-node skills/publish-github-project/scripts/check_readme_browser.cjs https://github.com/ZhangShixing0/xhs-radar
-```
-
 **Publish a project for the first time**
 
 ```text
@@ -118,6 +103,22 @@ Explain the problem, core workflow, and shortest setup path, and verify the publ
 Use $publish-github-project to redesign this repository's README.
 Preserve useful project explanations, role responsibilities, and workflows.
 Use visuals supported by the actual implementation, and show the result through a branch and draft PR.
+```
+
+**Test a published README as a visitor**
+
+```text
+Use $publish-github-project to check this repository's README.
+https://github.com/ZhangShixing0/publish-github-project
+Open the README on desktop and in a mobile touch viewport. Click the language
+switch, the cover and the demo text link. Show me both screenshots, where each
+click landed and anything you couldn't verify.
+```
+
+To run the same check from the repository root, replace the URL with your public repository. The command prints the location of the screenshots and JSON report.
+
+```shell
+node skills/publish-github-project/scripts/check_readme_browser.cjs https://github.com/ZhangShixing0/publish-github-project
 ```
 
 You first get an assessment of the project and task scope, followed by the page and verification results. First-time publication and focused updates use different scopes. Public visibility, licensing, merges, and Releases follow your authorization.
@@ -136,35 +137,12 @@ The original file is checked byte for byte. Compression, redaction, and editing 
 
 </details>
 
-## Real projects
+<a name="real-projects"></a>
+<a name="checking-the-xhs-radar-readme"></a>
 
-### Checking the XHS Radar README
+## Check this repository after publication
 
-Readers can reach XHS Radar’s five-keyword demo in two ways. They can click the cover or the question underneath it. The publisher followed both links and the **English** language switch in a signed-out desktop browser and in a mobile touch viewport.
-
-<p>
-  <a href="docs/examples/xhs-radar/desktop-readme.png"><img src="docs/examples/xhs-radar/desktop-readme.png" width="540" alt="Desktop capture of the public XHS Radar README showing its language switch, cover and five-keyword demo link"></a>
-  <a href="docs/examples/xhs-radar/mobile-readme.png"><img src="docs/examples/xhs-radar/mobile-readme.png" width="168" alt="Mobile touch viewport capture of the same README and its demo link"></a>
-</p>
-
-| Link tested | Desktop | Mobile touch emulation |
-| --- | --- | --- |
-| English | Opened the English README | Opened the English README |
-| Cover image | Opened the five-keyword demo | Opened the five-keyword demo |
-| Demo text below the cover | Opened the five-keyword demo | Opened the five-keyword demo |
-
-Inside the demo, five keywords returned 100 hits across 77 distinct posts. Seventeen posts appeared under multiple keywords. Turning off the third keyword, `考研 数学 看答案会 自己做不会`, left 60 posts on both viewports. Try turning off a different keyword to see what drops out. [Try the five-keyword demo](https://zhangshixing0.github.io/xhs-radar/?sample=five-keywords)
-
-[Browser report](docs/examples/xhs-radar/report.json) · [Filter results](docs/examples/xhs-radar/demo-check.json) · [Desktop after filtering](docs/examples/xhs-radar/desktop-after-filter.png) · [Mobile after filtering](docs/examples/xhs-radar/mobile-after-filter.png) · [Reproduce the filter check](examples/xhs-radar/check-demo.cjs)
-
-These repositories show where the workflow has been used. Each project's capabilities, access conditions, and license are defined in its own repository.
-
-| Project | Presentation ideas to explore |
-| --- | --- |
-| [**AI Study Coach · AI 督学**](https://github.com/ZhangShixing0/AI-study) | An introduction video, product overview, version entry points, and learning/teacher follow-up workflows |
-| [**Feishu Legal AI Workgroup · 飞书法律文书多智能体工作群**](https://github.com/ZhangShixing0/feishu-legal-ai-workgroup) | Handoffs between two roles, real application views, an introduction video, and staged getting-started instructions |
-
-This repository follows the same approach: preserve the explanation of value, use a centered opening for clear entry points, explain the work with a flowchart, and provide copyable installation and usage prompts.
+This is the publisher’s own README. Run the visitor check above to see which language edition a reader can open and where the cover leads. Substitute your repository URL to check your own front page.
 
 ## Frequently asked questions
 

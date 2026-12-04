@@ -8,7 +8,7 @@
 
 **把能运行的代码，整理成别人看得懂、用得上的 GitHub 项目。**
 
-[价值](#项目解决什么问题) · [交付](#你会得到什么) · [流程](#工作流程) · [上手](#快速开始) · [看一次双端实测](#小红书雷达的-readme-点验)
+[价值](#项目解决什么问题) · [交付](#你会得到什么) · [流程](#工作流程) · [上手](#快速开始) · [查看发布检查](#用本仓库做一次发布检查)
 
 [![Version 0.3.0](docs/badges/version.svg)](CHANGELOG.md)
 [![Codex Skill](docs/badges/codex.svg)](skills/publish-github-project/SKILL.md)
@@ -89,20 +89,6 @@ https://github.com/ZhangShixing0/publish-github-project/tree/main/skills/publish
 
 ### 2. 选择你的任务
 
-**给一个仓库链接，试走读者的路径**
-
-```text
-用 $publish-github-project 检查 https://github.com/ZhangShixing0/xhs-radar 。
-用电脑和手机尺寸各打开一次 README，点语言切换、封面和演示文字链接。
-给我两张截图，列出各入口实际打开的页面和没能验证的地方。
-```
-
-也可以从仓库根目录运行同一项检查，将网址换成自己的公开仓库。命令会打印截图和 JSON 报告所在的目录。
-
-```shell
-node skills/publish-github-project/scripts/check_readme_browser.cjs https://github.com/ZhangShixing0/xhs-radar
-```
-
 **第一次发布项目**
 
 ```text
@@ -117,6 +103,21 @@ node skills/publish-github-project/scripts/check_readme_browser.cjs https://gith
 使用 $publish-github-project，重新设计这个仓库的 README。
 保留有效的项目说明、角色职责和工作流程，
 根据实际能力整理图文，并通过分支和草稿 PR 展示结果。
+```
+
+**检查已发布的 README**
+
+```text
+用 $publish-github-project 检查这个仓库的 README。
+https://github.com/ZhangShixing0/publish-github-project
+用电脑和手机尺寸各打开一次 README，点语言切换、封面和演示文字链接。
+给我两张截图，列出各入口实际打开的页面和没能验证的地方。
+```
+
+也可以从仓库根目录运行同一项检查，将网址换成自己的公开仓库。命令会打印截图和 JSON 报告所在的目录。
+
+```shell
+node skills/publish-github-project/scripts/check_readme_browser.cjs https://github.com/ZhangShixing0/publish-github-project
 ```
 
 你会先看到项目与任务范围的判断，再得到对应的页面和检查结果。首次发布和局部更新使用不同的处理范围；公开可见性、许可、合并与 Release 遵循你的授权。
@@ -135,35 +136,12 @@ node skills/publish-github-project/scripts/check_readme_browser.cjs https://gith
 
 </details>
 
-## 实际案例
+<a name="实际案例"></a>
+<a name="小红书雷达的-readme-点验"></a>
 
-### 小红书雷达的 README 点验
+## 用本仓库做一次发布检查
 
-雷达首页有两条路可以进入同一份五词实测：点封面，或点封面下的提问。发布助手用未登录的浏览器，在桌面和手机触控模拟中分别点击这两个入口，也试了封面上方的 **English** 语言切换。
-
-<p>
-  <a href="docs/examples/xhs-radar/desktop-readme.png"><img src="docs/examples/xhs-radar/desktop-readme.png" width="540" alt="桌面实测截图：GitHub 上的小红书雷达 README、语言切换、封面及五词演示入口"></a>
-  <a href="docs/examples/xhs-radar/mobile-readme.png"><img src="docs/examples/xhs-radar/mobile-readme.png" width="168" alt="手机触控模拟截图：同一份公开 README 在窄屏上的封面和入口"></a>
-</p>
-
-| 实际点击的入口 | 桌面浏览器 | 手机触控模拟 |
-| --- | --- | --- |
-| English | 打开英文 README | 打开英文 README |
-| 整张封面 | 打开五词实测 | 打开五词实测 |
-| 封面下的实测文字 | 打开五词实测 | 打开五词实测 |
-
-打开演示后，我们又试了一次筛选。五个词共命中 100 次，去重后有 77 篇笔记，其中 17 篇出现在多个词下。取消「考研 数学 看答案会 自己做不会」，两端都剩 60 篇，比原来少 17 篇。你也可以点进去试试别的词。[打开同一份五词实测](https://zhangshixing0.github.io/xhs-radar/?sample=five-keywords)
-
-[双端点击记录](docs/examples/xhs-radar/report.json) · [筛选结果](docs/examples/xhs-radar/demo-check.json) · [筛选后的桌面截图](docs/examples/xhs-radar/desktop-after-filter.png) · [筛选后的手机截图](docs/examples/xhs-radar/mobile-after-filter.png) · [复现筛选检查](examples/xhs-radar/check-demo.cjs)
-
-以下项目展示了这个工作流已经用于哪些发布与介绍场景。各项目的功能、访问方式和许可证以各自仓库为准。
-
-| 项目 | 可以参考的展示方式 |
-| --- | --- |
-| [**AI 督学**](https://github.com/ZhangShixing0/AI-study) | 产品介绍视频、产品一览、版本入口，以及学习与教师跟进流程 |
-| [**飞书法律文书多智能体工作群**](https://github.com/ZhangShixing0/feishu-legal-ai-workgroup) | 两个岗位的交接、实际运行界面、介绍视频和分层上手路径 |
-
-这个仓库本身也使用同一套规则：保留项目价值说明，用居中首屏建立清晰入口，以流程图解释工作，再给出可复制的安装与调用方法。
+你正在读的就是发布助手自己的 README。复制上面的「检查已发布的 README」指令，可以让助手打开这一页，看看访客能切换到哪种语言、点击封面会去哪里。换成你的仓库链接，就能检查自己的首页。
 
 ## 常见问题
 
