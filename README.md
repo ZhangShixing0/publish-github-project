@@ -141,7 +141,25 @@ node skills/publish-github-project/scripts/check_readme_browser.cjs https://gith
 
 ## 用本仓库做一次发布检查
 
-你正在读的就是发布助手自己的 README。复制上面的「检查已发布的 README」指令，可以让助手打开这一页，看看访客能切换到哪种语言、点击封面会去哪里。换成你的仓库链接，就能检查自己的首页。
+我们把本仓库的网址交给发布助手。它从中文首页开始，用桌面浏览器和手机触控模拟各检查了一遍，两端结果相同。
+
+| 检查项 | 助手在本页查到了什么 |
+| --- | --- |
+| 语言切换 | 点击 **English**，打开了本项目的英文 README。 |
+| 页首封面 | 图片加载完整，封面链接指向原图。 |
+| 演示入口 | 首页没有独立演示链接。要试用这个 Skill，可以从[快速开始](#快速开始)安装，再给它一个仓库网址。 |
+
+[查看原始检查记录](docs/examples/publisher/report.json)
+
+<details>
+<summary>查看桌面和手机截图</summary>
+
+<p>
+  <a href="docs/examples/publisher/desktop-readme.png"><img src="docs/examples/publisher/desktop-readme.png" width="540" alt="桌面截图，发布助手自己的中文 README"></a>
+  <a href="docs/examples/publisher/mobile-readme.png"><img src="docs/examples/publisher/mobile-readme.png" width="168" alt="手机触控模拟截图，同一中文 README 的封面和导航"></a>
+</p>
+
+</details>
 
 ## 常见问题
 

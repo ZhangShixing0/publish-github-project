@@ -142,7 +142,25 @@ The original file is checked byte for byte. Compression, redaction, and editing 
 
 ## Check this repository after publication
 
-This is the publisher’s own README. Run the visitor check above to see which language edition a reader can open and where the cover leads. Substitute your repository URL to check your own front page.
+We gave the publisher this repository’s URL. It opened the Chinese homepage in a desktop browser and an emulated mobile touch viewport. Both gave the same results.
+
+| What it checked | What it found on this page |
+| --- | --- |
+| Language switch | Clicking **English** opened this project's English README. |
+| Cover | The image loaded. Its link points to the original image. |
+| Demo link | The README has no standalone demo link. To try the skill, follow the [quick start](#quick-start) and give it a repository URL. |
+
+[View the browser report](docs/examples/publisher/report.json)
+
+<details>
+<summary>View desktop and mobile screenshots</summary>
+
+<p>
+  <a href="docs/examples/publisher/desktop-readme.png"><img src="docs/examples/publisher/desktop-readme.png" width="540" alt="Desktop screenshot of the publisher’s own Chinese README"></a>
+  <a href="docs/examples/publisher/mobile-readme.png"><img src="docs/examples/publisher/mobile-readme.png" width="168" alt="Mobile touch viewport showing the cover and navigation in the same README"></a>
+</p>
+
+</details>
 
 ## Frequently asked questions
 

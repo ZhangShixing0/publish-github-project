@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/ZhangShixing0/publish-github-project",
+  "checkedAt": "2026-12-04T04:42:03.954Z",
+  "browser": {
+    "name": "Chromium",
+    "version": "158.0.4370.45",
+    "channel": "msedge"
+  },
+  "profiles": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "touch": false,
+      "screenshot": "desktop-readme.png",
+      "checks": [
+        {
+          "kind": "language",
+          "status": "passed",
+          "label": "English",
+          "href": "https://github.com/ZhangShixing0/publish-github-project/blob/main/README.en.md",
+          "finalUrl": "https://github.com/ZhangShixing0/publish-github-project/blob/main/README.en.md",
+          "httpStatus": null,
+          "detail": "Activated the README link and observed its destination."
+        },
+        {
+          "kind": "cover",
+          "status": "image-only",
+          "label": "GitHub 项目发布助手：从本地代码到清晰、可安装的 GitHub 项目。",
+          "href": "https://github.com/ZhangShixing0/publish-github-project/blob/main/docs/assets/hero-cover.png",
+          "finalUrl": null,
+          "httpStatus": null,
+          "detail": "The cover is unlinked or opens its image file."
+        },
+        {
+          "kind": "demo",
+          "status": "missing",
+          "label": null,
+          "href": null,
+          "finalUrl": null,
+          "httpStatus": null,
+          "detail": "No matching README demo entry was found."
+        }
+      ],
+      "status": "partial",
+      "readmeUrl": "https://github.com/ZhangShixing0/publish-github-project"
+    },
+    {
+      "name": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "touch": true,
+      "screenshot": "mobile-readme.png",
+      "checks": [
+        {
+          "kind": "language",
+          "status": "passed",
+          "label": "English",
+          "href": "https://github.com/ZhangShixing0/publish-github-project/blob/main/README.en.md",
+          "finalUrl": "https://github.com/ZhangShixing0/publish-github-project/blob/main/README.en.md",
+          "httpStatus": null,
+          "detail": "Activated the README link and observed its destination."
+        },
+        {
+          "kind": "cover",
+          "status": "image-only",
+          "label": "GitHub 项目发布助手：从本地代码到清晰、可安装的 GitHub 项目。",
+          "href": "https://github.com/ZhangShixing0/publish-github-project/blob/main/docs/assets/hero-cover.png",
+          "finalUrl": null,
+          "httpStatus": null,
+          "detail": "The cover is unlinked or opens its image file."
+        },
+        {
+          "kind": "demo",
+          "status": "missing",
+          "label": null,
+          "href": null,
+          "finalUrl": null,
+          "httpStatus": null,
+          "detail": "No matching README demo entry was found."
+        }
+      ],
+      "status": "partial",
+      "readmeUrl": "https://github.com/ZhangShixing0/publish-github-project"
+    }
+  ],
+  "status": "partial"
+}
