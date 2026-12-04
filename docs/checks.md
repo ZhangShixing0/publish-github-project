@@ -26,7 +26,7 @@ python skills/publish-github-project/scripts/verify_project.py /path/to/project 
 
 检查标题、基础信息入口、本地链接、响应式图片引用、SVG 安全约束和发布资源路径。`--strict` 将结构警告视为失败；`--visual` 增加首屏视觉与图片检查。
 
-`--readme` 选择仓库内的另一份 README，检查该文件及其相对链接；多语言版本分别运行。标题后的独立语言切换行不会改变正文导航与徽章的位置。翻译语义、双向切换及 GitHub 页面仍需人工复核。`--plan` 针对默认 README 的基线，与 `--readme` 分开执行。
+`--readme` 选择仓库内的另一份 README，检查该文件及其相对链接；多语言版本分别运行。翻译语义需要审阅。在线点击语言切换和演示入口可使用[浏览器验收](#公开-readme-浏览器验收)。`--plan` 针对默认 README 的基线，与 `--readme` 分开执行。
 
 徽章按项目清单复用固定样式：
 
@@ -66,6 +66,18 @@ python skills/publish-github-project/scripts/verify_remote.py /path/to/project -
 此脚本只核对分支提交、文件树及提供的 blob ID。仓库可见性、简介、主题、CI、媒体播放和页面显示必须分别核对。
 
 返回码：0 表示核对通过；1 表示内容不一致或发现受阻文件；2 表示无法完成核对。
+
+## 公开 README 浏览器验收
+
+在仓库根目录执行下面的命令。该功能使用 Node.js 20+、Playwright 和 Chromium 或已安装的 Edge，使用匿名浏览器访问公开页面，无需 GitHub 账号。首次使用可按[可选依赖安装说明](../skills/publish-github-project/references/readme-browser.md)准备环境。
+
+```shell
+node skills/publish-github-project/scripts/check_readme_browser.cjs https://github.com/OWNER/REPO
+```
+
+将示例 URL 换成实际公开仓库。检查结果默认写入本次运行独占的临时目录，终端显示报告路径。需要长期保留时，可用 `--out ../readme-check-01` 指定尚未创建的目录。Windows 上使用现有 Edge 时添加 `--channel msedge`。如演示部署在 GitHub Pages 以外的公开域名，核对目的地后可添加 `--allow-host demo.example.org`，将示例主机替换为实际域名。
+
+打开 `desktop-readme.png` 和 `mobile-readme.png` 比较桌面与手机触控模拟，再读 `report.json` 确认语言切换、封面和文字入口各自的点击结果。缺少入口、封面只链接图片或外部主机未获准时，检查可说明原因并返回部分结果。退出码 0 包含完成与部分完成，逐项状态以报告为准；点击失败或执行错误返回 1。要验证演示内的按钮或筛选，还需操作相应控件并核对可见变化。
 
 ## 本地发布方案
 
@@ -109,6 +121,16 @@ python scripts/check.py
 ```
 
 该命令依次运行回归测试、严格 README 视觉结构检查、当前发布候选文件审计和技能包完整性检查，不访问网络，也不执行 GitHub 发布。它使用 Python 标准库，不需要安装第三方 Python 包。本仓库保留作者已确认的封面，首屏采用默认居中规范，正文保持左对齐，不使用布局豁免。
+
+浏览器检查器有单独的离线回归测试，从仓库根目录运行：
+
+```sh
+node --test skills/publish-github-project/scripts/test_check_readme_browser.cjs
+```
+
+Node.js 可以独立运行 URL、入口识别和结果状态测试。浏览器交互用例另需 Playwright 和浏览器，测试通过本地构造的页面核对点击与跳转。查看测试输出中的跳过项，再判断实际覆盖了哪些用例。
+
+用 Windows 上已安装的 Edge 运行交互用例时，先在同一个 PowerShell 窗口设置 `$env:README_BROWSER_TEST_CHANNEL = 'msedge'`，再执行上面的测试命令。
 
 ## 启用 GitHub Actions
 

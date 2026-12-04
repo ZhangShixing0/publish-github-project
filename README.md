@@ -8,9 +8,9 @@
 
 **把能运行的代码，整理成别人看得懂、用得上的 GitHub 项目。**
 
-[价值](#项目解决什么问题) · [交付](#你会得到什么) · [流程](#工作流程) · [上手](#快速开始) · [案例](#实际案例)
+[价值](#项目解决什么问题) · [交付](#你会得到什么) · [流程](#工作流程) · [上手](#快速开始) · [看一次双端实测](#小红书雷达的-readme-点验)
 
-[![Version 0.2.2](docs/badges/version.svg)](CHANGELOG.md)
+[![Version 0.3.0](docs/badges/version.svg)](CHANGELOG.md)
 [![Codex Skill](docs/badges/codex.svg)](skills/publish-github-project/SKILL.md)
 [![Python 3.10+](docs/badges/python.svg)](docs/checks.md)
 [![License MIT](docs/badges/license.svg)](LICENSE)
@@ -18,7 +18,7 @@
 </div>
 
 > [!NOTE]
-> 在 **Codex** 中使用，需要你自己的 GitHub 授权。既支持首次发布，也支持已有仓库的 README、素材和元数据更新。
+> 在 **Codex** 中使用。发布或修改仓库需要你自己的 GitHub 授权。给助手一个公开仓库链接，它也可以用未登录的浏览器，从桌面和手机尺寸实际点击 README 入口。
 
 ## 项目解决什么问题
 
@@ -76,7 +76,7 @@ GitHub Project Publisher 把这些工作连接起来：**理解项目 → 整理
 https://github.com/ZhangShixing0/publish-github-project/tree/main/skills/publish-github-project
 ```
 
-安装完成后，在下一轮对话中调用 `publish-github-project`。需要运行辅助检查脚本时，准备 **Python 3.10+ 和 Git**；脚本只依赖 Python 标准库。GitHub API 核对脚本还需要已授权的 `gh`。
+安装完成后，在下一轮对话中调用 `publish-github-project`。离线检查使用 **Python 3.10+ 和 Git**，Python 脚本只依赖标准库。GitHub API 核对需要已授权的 `gh`。浏览器点验另用 Node.js 20+、Playwright 和 Chromium 或 Edge。[浏览器依赖与用法](docs/checks.md#公开-readme-浏览器验收)
 
 <details>
 <summary><strong>手动安装或更新已有版本</strong></summary>
@@ -88,6 +88,20 @@ https://github.com/ZhangShixing0/publish-github-project/tree/main/skills/publish
 </details>
 
 ### 2. 选择你的任务
+
+**给一个仓库链接，试走读者的路径**
+
+```text
+用 $publish-github-project 检查 https://github.com/ZhangShixing0/xhs-radar 。
+用电脑和手机尺寸各打开一次 README，点语言切换、封面和演示文字链接。
+给我两张截图，列出各入口实际打开的页面和没能验证的地方。
+```
+
+也可以从仓库根目录运行同一项检查，将网址换成自己的公开仓库。命令会打印截图和 JSON 报告所在的目录。
+
+```shell
+node skills/publish-github-project/scripts/check_readme_browser.cjs https://github.com/ZhangShixing0/xhs-radar
+```
 
 **第一次发布项目**
 
@@ -122,6 +136,25 @@ https://github.com/ZhangShixing0/publish-github-project/tree/main/skills/publish
 </details>
 
 ## 实际案例
+
+### 小红书雷达的 README 点验
+
+雷达首页有两条路可以进入同一份五词实测：点封面，或点封面下的提问。发布助手用未登录的浏览器，在桌面和手机触控模拟中分别点击这两个入口，也试了封面上方的 **English** 语言切换。
+
+<p>
+  <a href="docs/examples/xhs-radar/desktop-readme.png"><img src="docs/examples/xhs-radar/desktop-readme.png" width="540" alt="桌面实测截图：GitHub 上的小红书雷达 README、语言切换、封面及五词演示入口"></a>
+  <a href="docs/examples/xhs-radar/mobile-readme.png"><img src="docs/examples/xhs-radar/mobile-readme.png" width="168" alt="手机触控模拟截图：同一份公开 README 在窄屏上的封面和入口"></a>
+</p>
+
+| 实际点击的入口 | 桌面浏览器 | 手机触控模拟 |
+| --- | --- | --- |
+| English | 打开英文 README | 打开英文 README |
+| 整张封面 | 打开五词实测 | 打开五词实测 |
+| 封面下的实测文字 | 打开五词实测 | 打开五词实测 |
+
+打开演示后，我们又试了一次筛选。五个词共命中 100 次，去重后有 77 篇笔记，其中 17 篇出现在多个词下。取消「考研 数学 看答案会 自己做不会」，两端都剩 60 篇，比原来少 17 篇。你也可以点进去试试别的词。[打开同一份五词实测](https://zhangshixing0.github.io/xhs-radar/?sample=five-keywords)
+
+[双端点击记录](docs/examples/xhs-radar/report.json) · [筛选结果](docs/examples/xhs-radar/demo-check.json) · [筛选后的桌面截图](docs/examples/xhs-radar/desktop-after-filter.png) · [筛选后的手机截图](docs/examples/xhs-radar/mobile-after-filter.png) · [复现筛选检查](examples/xhs-radar/check-demo.cjs)
 
 以下项目展示了这个工作流已经用于哪些发布与介绍场景。各项目的功能、访问方式和许可证以各自仓库为准。
 

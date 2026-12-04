@@ -1,0 +1,65 @@
+{
+  "checkedAt": "2026-12-04T04:16:25.881Z",
+  "repository": "https://github.com/ZhangShixing0/xhs-radar",
+  "linkText": "打开五词实测：去掉一个词，会漏掉多少篇笔记？",
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "touchEmulation": false,
+    "destination": "https://zhangshixing0.github.io/xhs-radar/?sample=five-keywords",
+    "before": "77 distinct posts · 100 search hits · 17 multi-keyword",
+    "ranksForP008": [
+      [
+        "考研 数学 真题 复盘",
+        "Rank #8"
+      ],
+      [
+        "考研 数学 看答案会 自己做不会",
+        "Rank #7"
+      ],
+      [
+        "考研 数学 错题 复盘 耗时",
+        "Rank #6"
+      ],
+      [
+        "考研 数学 真题 二刷",
+        "Rank #11"
+      ]
+    ],
+    "removedKeyword": "考研 数学 看答案会 自己做不会",
+    "after": "60 distinct posts · 80 search hits · 15 multi-keyword",
+    "screenshot": "desktop-after-filter.png"
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "touchEmulation": true,
+    "destination": "https://zhangshixing0.github.io/xhs-radar/?sample=five-keywords",
+    "before": "77 distinct posts · 100 search hits · 17 multi-keyword",
+    "ranksForP008": [
+      [
+        "考研 数学 真题 复盘",
+        "Rank #8"
+      ],
+      [
+        "考研 数学 看答案会 自己做不会",
+        "Rank #7"
+      ],
+      [
+        "考研 数学 错题 复盘 耗时",
+        "Rank #6"
+      ],
+      [
+        "考研 数学 真题 二刷",
+        "Rank #11"
+      ]
+    ],
+    "removedKeyword": "考研 数学 看答案会 自己做不会",
+    "after": "60 distinct posts · 80 search hits · 15 multi-keyword",
+    "screenshot": "mobile-after-filter.png"
+  }
+}

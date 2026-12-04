@@ -8,9 +8,9 @@
 
 **Turn working code into a GitHub project people can understand and use.**
 
-[Why](#the-problem) · [Deliverables](#what-you-get) · [Workflow](#workflow) · [Start](#quick-start) · [Examples](#real-projects)
+[Why](#the-problem) · [Deliverables](#what-you-get) · [Workflow](#workflow) · [Start](#quick-start) · [See the browser check](#checking-the-xhs-radar-readme)
 
-[![Version 0.2.2](docs/badges/version.svg)](CHANGELOG.md)
+[![Version 0.3.0](docs/badges/version.svg)](CHANGELOG.md)
 [![Codex Skill](docs/badges/codex.svg)](skills/publish-github-project/SKILL.md)
 [![Python 3.10+](docs/badges/python.svg)](docs/checks.md)
 [![License MIT](docs/badges/license.svg)](LICENSE)
@@ -18,7 +18,7 @@
 </div>
 
 > [!NOTE]
-> Use this skill in **Codex** with your own GitHub authorization. It supports both first-time publication and updates to an existing repository's README, media, and metadata.
+> Use this skill in **Codex**. Publishing or updating a repository requires your GitHub authorization. Give it a public repository URL and it can also test the README links as a signed-out visitor on desktop and in a mobile touch viewport.
 
 ## The problem
 
@@ -76,7 +76,7 @@ Use $skill-installer to install the skill in this repository:
 https://github.com/ZhangShixing0/publish-github-project/tree/main/skills/publish-github-project
 ```
 
-After installation, invoke `publish-github-project` in your next turn. To run its helper scripts, you need **Python 3.10+ and Git**. The scripts use only the Python standard library. GitHub API verification also requires an authenticated `gh`.
+After installation, invoke `publish-github-project` in your next turn. The offline checks use **Python 3.10+ and Git** with no third-party Python packages. GitHub API verification also requires an authenticated `gh`. The optional browser check uses Node.js 20+, Playwright and Chromium or Edge. [Browser setup and usage](skills/publish-github-project/references/readme-browser.md)
 
 <details>
 <summary><strong>Manual installation or updating an existing copy</strong></summary>
@@ -88,6 +88,21 @@ If a skill with the same name is already installed, compare and back up personal
 </details>
 
 ### 2. Choose your task
+
+**Test a published README as a visitor**
+
+```text
+Use $publish-github-project to check https://github.com/ZhangShixing0/xhs-radar.
+Open the README on desktop and in a mobile touch viewport. Click the language
+switch, the cover and the demo text link. Show me both screenshots, where each
+click landed and anything you couldn't verify.
+```
+
+To run the same check from the repository root, replace the URL with your public repository. The command prints the location of the screenshots and JSON report.
+
+```shell
+node skills/publish-github-project/scripts/check_readme_browser.cjs https://github.com/ZhangShixing0/xhs-radar
+```
 
 **Publish a project for the first time**
 
@@ -122,6 +137,25 @@ The original file is checked byte for byte. Compression, redaction, and editing 
 </details>
 
 ## Real projects
+
+### Checking the XHS Radar README
+
+Readers can reach XHS Radar’s five-keyword demo in two ways. They can click the cover or the question underneath it. The publisher followed both links and the **English** language switch in a signed-out desktop browser and in a mobile touch viewport.
+
+<p>
+  <a href="docs/examples/xhs-radar/desktop-readme.png"><img src="docs/examples/xhs-radar/desktop-readme.png" width="540" alt="Desktop capture of the public XHS Radar README showing its language switch, cover and five-keyword demo link"></a>
+  <a href="docs/examples/xhs-radar/mobile-readme.png"><img src="docs/examples/xhs-radar/mobile-readme.png" width="168" alt="Mobile touch viewport capture of the same README and its demo link"></a>
+</p>
+
+| Link tested | Desktop | Mobile touch emulation |
+| --- | --- | --- |
+| English | Opened the English README | Opened the English README |
+| Cover image | Opened the five-keyword demo | Opened the five-keyword demo |
+| Demo text below the cover | Opened the five-keyword demo | Opened the five-keyword demo |
+
+Inside the demo, five keywords returned 100 hits across 77 distinct posts. Seventeen posts appeared under multiple keywords. Turning off the third keyword, `考研 数学 看答案会 自己做不会`, left 60 posts on both viewports. Try turning off a different keyword to see what drops out. [Try the five-keyword demo](https://zhangshixing0.github.io/xhs-radar/?sample=five-keywords)
+
+[Browser report](docs/examples/xhs-radar/report.json) · [Filter results](docs/examples/xhs-radar/demo-check.json) · [Desktop after filtering](docs/examples/xhs-radar/desktop-after-filter.png) · [Mobile after filtering](docs/examples/xhs-radar/mobile-after-filter.png) · [Reproduce the filter check](examples/xhs-radar/check-demo.cjs)
 
 These repositories show where the workflow has been used. Each project's capabilities, access conditions, and license are defined in its own repository.
 

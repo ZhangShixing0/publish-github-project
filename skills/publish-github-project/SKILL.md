@@ -1,6 +1,6 @@
 ---
 name: publish-github-project
-description: Turn a local codebase into a safe, reproducible, presentation-ready GitHub project, including repository description, topics, visibility, and other GitHub metadata. Use when the user asks to 整理项目并上传 GitHub, 发布仓库, 设计、优化或重写精美 README, 增加 README Hero/版本入口/架构图, 补齐安全与贡献文档, 检查密钥或截图缓存后发布, or verify that a GitHub repository can be reproduced from scratch.
+description: Publish a local codebase on GitHub, prepare its README and metadata, or check a public repository as a first-time visitor on desktop and mobile. Use when the user asks to 整理项目并上传 GitHub, 发布仓库, 设计、优化或重写 README, 增加 README Hero/版本入口/架构图, 补齐安全与贡献文档, 检查密钥或截图缓存后发布, 用电脑和手机点验语言切换、封面和演示链接, or verify that a GitHub repository can be reproduced from scratch.
 ---
 
 # Publish GitHub Project
@@ -10,6 +10,8 @@ Build from codebase evidence, not generic marketing copy. Preserve user work, ma
 ## Workflow
 
 Choose the scope first. For an established repository receiving a README, media, or metadata update, read `references/focused-updates.md` and preserve the accepted presentation and unrelated files. Use the full workflow for initial publication, broad restructuring, or changes to runtime behavior. When a product showcase needs screenshots or video, read `references/project-media.md`: proactively capture a runnable product when suitable screenshots are missing; omit unavailable video unless the user requires it.
+
+For a request to check an existing public GitHub URL, start with [the browser check](references/readme-browser.md). From the installed skill directory, run `node scripts/check_readme_browser.cjs <github-repo-url>` and follow the printed report path. This path needs no clone or GitHub sign-in. Review the desktop and emulated mobile screenshots and report which language, cover and demo links opened, failed or were skipped. If the user also wants a control inside the demo tested, exercise that control on the destination page and record the result separately.
 
 For initial publication, substantive README redesigns, or media replacement, read `references/publication-plan.md`. Before editing, capture a local baseline and choose an app/tool/skill reading path, preservation mapping and diagram decision. Keep records outside the published tree; routine typo/link/metadata fixes do not need this machinery.
 
@@ -24,6 +26,7 @@ For initial publication, substantive README redesigns, or media replacement, rea
 9. Read `references/publishing-policy.md`. Review the exact staged scope, run `audit_repository.py --staged <repo>` on the index bytes, and verify that secrets, datasets, runtime outputs, screenshot caches, and generated customer artifacts are excluded. For API-created commits, audit the exact upload candidates and retain their Git blob IDs for remote comparison.
 10. Publish intentionally with the available GitHub integration. Commit, push the chosen branch, and open a draft PR for established repositories. Apply the confirmed repository metadata as part of the same authorized publish operation. Never delete a repository, force-push, rewrite history, make a repository public, merge, or create a release without explicit authority.
 11. Run `scripts/verify_remote.py <repo>` after publishing; use its GitHub API mode from `references/focused-updates.md` when Git transport is unavailable or the commit was created through the API. Separately confirm the changed-file list and repository metadata, inspect CI, and verify rendered assets and version links. The script does not establish those separate checks.
+    When the requested post-publish checks include the visitor experience, run the browser check against the public repository after confirming the commit.
 
 ## README standard
 
