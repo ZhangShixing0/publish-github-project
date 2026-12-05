@@ -10,7 +10,7 @@
 
 [价值](#项目解决什么问题) · [交付](#你会得到什么) · [流程](#工作流程) · [上手](#快速开始) · [查看发布检查](#用本仓库做一次发布检查)
 
-[![Version 0.3.0](docs/badges/version.svg)](CHANGELOG.md)
+[![Version 0.4.0](docs/badges/version.svg)](CHANGELOG.md)
 [![Codex Skill](docs/badges/codex.svg)](skills/publish-github-project/SKILL.md)
 [![Python 3.10+](docs/badges/python.svg)](docs/checks.md)
 [![License MIT](docs/badges/license.svg)](LICENSE)
@@ -69,7 +69,7 @@ GitHub Project Publisher 把这些工作连接起来：**理解项目 → 整理
 
 ### 1. 安装 Skill
 
-在要发布的项目目录中运行：
+在要发布的项目目录中，用 Node.js 22.20 或更高版本运行：
 
 ```sh
 npx skills add ZhangShixing0/publish-github-project --skill publish-github-project -a codex
@@ -126,6 +126,8 @@ https://github.com/ZhangShixing0/publish-github-project
 ```shell
 node skills/publish-github-project/scripts/check_readme_browser.cjs https://github.com/ZhangShixing0/publish-github-project
 ```
+
+也可以检查一条指定路径。例如，从个人主页点发布助手时，预期应打开英文说明。检查命令会比较实际落点与预期网址；演示页还可以核对屏幕上的样本数。[指定链接、预期页面和可见文字](skills/publish-github-project/references/readme-browser.md)
 
 你会先看到项目与任务范围的判断，再得到对应的页面和检查结果。首次发布和局部更新使用不同的处理范围；公开可见性、许可、合并与 Release 遵循你的授权。
 

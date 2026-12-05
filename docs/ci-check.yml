@@ -25,5 +25,5 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python scripts/check.py
-      - run: node --test skills/publish-github-project/scripts/test_check_readme_browser.cjs
+      - run: node --test skills/publish-github-project/scripts/test_check_readme_browser.cjs skills/publish-github-project/scripts/test_readme_route.cjs
       - run: git diff --check

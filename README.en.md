@@ -10,7 +10,7 @@
 
 [Why](#the-problem) · [Deliverables](#what-you-get) · [Workflow](#workflow) · [Start](#quick-start) · [See the release check](#check-this-repository-after-publication)
 
-[![Version 0.3.0](docs/badges/version.svg)](CHANGELOG.md)
+[![Version 0.4.0](docs/badges/version.svg)](CHANGELOG.md)
 [![Codex Skill](docs/badges/codex.svg)](skills/publish-github-project/SKILL.md)
 [![Python 3.10+](docs/badges/python.svg)](docs/checks.md)
 [![License MIT](docs/badges/license.svg)](LICENSE)
@@ -69,7 +69,7 @@ Use a flowchart for role handoffs and an architecture diagram for component rela
 
 ### 1. Install the skill
 
-From the project you want to publish, run:
+From the project you want to publish, run this with Node.js 22.20 or later:
 
 ```sh
 npx skills add ZhangShixing0/publish-github-project --skill publish-github-project -a codex
@@ -127,6 +127,8 @@ To run the same check from the repository root, replace the URL with your public
 ```shell
 node skills/publish-github-project/scripts/check_readme_browser.cjs https://github.com/ZhangShixing0/publish-github-project
 ```
+
+To test a specific link, give the checker the page a reader should reach. For example, you can check that a profile link opens the English instructions or that a demo displays the expected sample size. [Check a destination URL and visible text](skills/publish-github-project/references/readme-browser.md)
 
 You first get an assessment of the project and task scope, followed by the page and verification results. First-time publication and focused updates use different scopes. Public visibility, licensing, merges, and Releases follow your authorization.
 

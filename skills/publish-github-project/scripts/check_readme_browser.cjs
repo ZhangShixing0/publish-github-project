@@ -5,8 +5,13 @@ const path = require('node:path');
 const os = require('node:os');
 const dns = require('node:dns').promises;
 const net = require('node:net');
+const {routeSource, selectRouteEntry, observeAssertions} = require('./readme_route.cjs');
 
-const help = 'Usage: node check_readme_browser.cjs https://github.com/OWNER/REPO [--out NEW_DIR] [--channel msedge] [--allow-host demo.example.com]';
+const help = [
+  'Usage: node check_readme_browser.cjs https://github.com/OWNER/REPO [options]',
+  '       node check_readme_browser.cjs GITHUB_SOURCE (--link LABEL | --cover) --expect-url URL [--expect-text CSS TEXT]... [options]',
+  'Options: --out NEW_DIR --channel msedge --allow-host demo.example.com',
+].join('\n');
 const timeout = 20000;
 const profiles = [
   {name: 'desktop', viewport: {width: 1440, height: 960}, touch: false},
@@ -28,14 +33,42 @@ function parseRepository(value) {
 
 function parseArgs(args) {
   if (!args.length) throw new Error(help);
-  const options = {repository: parseRepository(args[0]), hosts: []};
-  for (let i = 1; i < args.length; i += 2) {
-    const key = args[i], value = args[i + 1];
+  const options = {hosts: []};
+  const route = {assertions: []};
+  const flags = new Set();
+  let index = 1;
+  function take() {
+    const value = args[index++];
     if (!value || value.startsWith('--')) throw new Error(help);
-    if (key === '--out') options.out = path.resolve(value);
-    else if (key === '--channel') options.channel = value;
-    else if (key === '--allow-host') options.hosts.push(value.toLowerCase());
-    else throw new Error(help);
+    return value;
+  }
+  while (index < args.length) {
+    const key = args[index++];
+    if (flags.has(key) && key !== '--expect-text' && key !== '--allow-host') throw new Error('Duplicate ' + key);
+    flags.add(key);
+    switch (key) {
+      case '--cover': route.cover = true; break;
+      case '--link': route.link = take(); break;
+      case '--expect-url': route.expectedUrl = new URL(take()).href; break;
+      case '--expect-text': route.assertions.push({selector: take(), expected: take()}); break;
+      case '--out': options.out = path.resolve(take()); break;
+      case '--channel': options.channel = take(); break;
+      case '--allow-host': options.hosts.push(take().toLowerCase()); break;
+      default: throw new Error(help);
+    }
+  }
+  if (route.link || route.cover || route.expectedUrl || route.assertions.length) {
+    if (!route.expectedUrl || Boolean(route.link) === Boolean(route.cover)) {
+      throw new Error('Supply one of --link or --cover and an --expect-url.');
+    }
+    const allowed = new Set(options.hosts);
+    options.source = routeSource(args[0]);
+    if (!navigationAllowed(options.source, allowed) || !navigationAllowed(route.expectedUrl, allowed)) {
+      throw new Error('Source and expected destination must be allowed public read-only pages.');
+    }
+    options.route = route;
+  } else {
+    options.repository = parseRepository(args[0]);
   }
   return options;
 }
@@ -204,8 +237,9 @@ function documentResponses(context) {
   return entries;
 }
 
-async function inspectLink(context, source, article, repository, kind, item, allowed, responses) {
+async function inspectLink(context, source, article, repository, kind, item, allowed, responses, route) {
   const check = {kind, status:'missing', label:null, href:null, finalUrl:null, httpStatus:null, detail:''};
+  if (route) Object.assign(check, {expectedUrl: reportUrl(route.expectedUrl), destinationMatches: null, assertions: []});
   if (!item) { check.detail = 'No matching README ' + kind + ' entry was found.'; return check; }
   check.label = item.text.slice(0,180);
   if (item.href) check.href = reportUrl(item.href);
@@ -229,6 +263,7 @@ async function inspectLink(context, source, article, repository, kind, item, all
   const responseStart = responses.length;
   const previousText = kind === 'language' ? await article.innerText() : null;
   const observed = new URL(item.href);
+  let dest;
   try {
     if (await anchor.evaluate(a=>a.href) !== item.href) throw new Error('README link changed before click.');
     if (observed.href === start) throw new Error('Link points back to the current README.');
@@ -241,9 +276,21 @@ async function inspectLink(context, source, article, repository, kind, item, all
     ]).catch(()=>null);
     if (await source.evaluate(()=>navigator.maxTouchPoints>0)) await anchor.tap({timeout});
     else await anchor.click({timeout});
-    const dest = await onNavigation;
+    dest = await onNavigation;
     if (!dest) throw new Error('No document, popup or fragment navigation was observed.');
     await dest.waitForLoadState('domcontentloaded',{timeout});
+    if (route && dest.url() !== route.expectedUrl) {
+      // Some sites hand off to their final route in JavaScript after the first document loads.
+      try {
+        await dest.waitForURL(url => url.href === route.expectedUrl, {waitUntil:'domcontentloaded', timeout:3000});
+      } catch (error) {
+        if (error.name !== 'TimeoutError') throw error;
+      }
+    }
+    // A real navigation failure can still change the tab's URL in Chromium.
+    if (await dest.evaluate(() => document.documentURI.startsWith('chrome-error:'))) {
+      throw new Error('Destination did not load in the browser.');
+    }
     const end = new URL(dest.url());
     if (!navigationAllowed(end.href, allowed)) throw new Error('Destination was blocked or is not a public read-only page.');
     check.finalUrl = reportUrl(end.href);
@@ -270,10 +317,33 @@ async function inspectLink(context, source, article, repository, kind, item, all
     if (!(await dest.locator('body').innerText({timeout})).trim() && !await dest.locator('canvas,svg,img,video,iframe').count()) {
       throw new Error('Destination document is empty.');
     }
+    if (route) {
+      const initialMatch = dest.url() === route.expectedUrl;
+      check.assertions = await observeAssertions(dest, route.assertions, initialMatch, timeout);
+      check.finalUrl = reportUrl(dest.url());
+      check.destinationMatches = dest.url() === route.expectedUrl;
+      if (!check.destinationMatches) throw new Error('The link opened a different URL from the expected destination.');
+      if (check.assertions.some(assertion => !assertion.passed)) {
+        throw new Error('The expected destination opened, but its visible text did not match.');
+      }
+    }
     check.status = 'passed'; check.detail = 'Activated the README link and observed its destination.';
   } catch (error) {
     check.status = 'failed'; check.detail = shortError(error);
   } finally {
+    if (route && dest && check.finalUrl) {
+      try {
+        const focus = route.assertions.length && check.assertions[0]?.passed
+          ? dest.locator('css=' + route.assertions[0].selector).first()
+          : dest.locator('article.markdown-body:visible h1, main h1:visible').first();
+        if (await focus.count() && await focus.isVisible()) await focus.scrollIntoViewIfNeeded({timeout: 3000});
+        await dest.screenshot({path:route.screenshotPath, animations:'disabled', timeout});
+        check.screenshot = path.basename(route.screenshotPath);
+      } catch (error) {
+        check.status = 'failed';
+        check.detail += ' Destination screenshot unavailable: ' + shortError(error);
+      }
+    }
     for (const tab of context.pages()) if (!pagesBefore.has(tab)) await tab.close().catch(()=>{});
   }
   return check;
@@ -302,12 +372,34 @@ async function screenProfile(browser, settings, profile) {
     });
     const page = await context.newPage();
     const responses = documentResponses(context);
-    let article = await openSource(page,settings.repository);
+    let article = await openSource(page, settings.source || settings.repository);
     const sourceUrl = page.url();
     result.readmeUrl = reportUrl(sourceUrl);
+    let requested;
+    let selectionError;
+    if (settings.route) {
+      try {
+        requested = selectRouteEntry(await inventory(article), settings.route);
+        await article.locator('a[href]').nth(requested.index).scrollIntoViewIfNeeded({timeout});
+      } catch (error) { selectionError = shortError(error); }
+    }
     const screenshot = profile.name+'-readme.png';
     await page.screenshot({path:path.join(settings.out,screenshot),animations:'disabled',timeout});
     result.screenshot = screenshot;
+    if (settings.route) {
+      const kind = settings.route.cover ? 'cover' : 'link';
+      if (selectionError) {
+        result.checks.push({kind, status:'failed', label:settings.route.link || 'README cover',
+          expectedUrl:reportUrl(settings.route.expectedUrl), href:null, finalUrl:null, httpStatus:null,
+          destinationMatches:null, assertions:[], detail:selectionError});
+        return result;
+      }
+      const route = {...settings.route, screenshotPath:path.join(settings.out, profile.name+'-destination.png')};
+      const check = await inspectLink(context, page, article, null, kind, requested, extraHosts, responses, route);
+      result.checks.push(check);
+      result.status = check.status === 'passed' ? 'passed' : 'failed';
+      return result;
+    }
     for (const kind of kinds) {
       if (page.url()!==sourceUrl) article = await openSource(page,settings.repository);
       const found = chooseLinks(await inventory(article),settings.repository,page.url());
@@ -324,7 +416,10 @@ async function run(settings) {
   try { playwright=require('playwright'); } catch { throw new Error('Install the optional playwright package (1.48+) and its Chromium browser to run this check.'); }
   const args=await browserArgs(settings.hosts);
   const browser=await playwright.chromium.launch({channel:settings.channel,headless:true,args});
-  const report={schemaVersion:1,repository:settings.repository,checkedAt:new Date().toISOString(),
+  const subject = settings.route ? {mode:'route', source:reportUrl(settings.source),
+    expectedUrl:reportUrl(settings.route.expectedUrl), entry:settings.route.cover ? {cover:true} : {link:settings.route.link},
+    expectedText:settings.route.assertions} : {repository:settings.repository};
+  const report={schemaVersion:1,...subject,checkedAt:new Date().toISOString(),
     browser:{name:'Chromium',version:browser.version(),channel:settings.channel||'bundled'},profiles:[]};
   try {
     if (settings.out) {

@@ -81,6 +81,16 @@ node skills/publish-github-project/scripts/check_readme_browser.cjs https://gith
 
 想检查演示里的交互，可以参考一次包含筛选操作的历史运行。[入口报告](examples/xhs-radar/report.json) · [筛选前后记录](examples/xhs-radar/demo-check.json) · [复现脚本](../examples/xhs-radar/check-demo.cjs)
 
+### 核对指定链接的落点
+
+可以从公开的 GitHub 个人主页、仓库首页或 README 文件页开始。例如，下面的命令从作者个人主页点击工具名称，要求桌面和手机两端都到达英文说明。
+
+```shell
+node skills/publish-github-project/scripts/check_readme_browser.cjs https://github.com/ZhangShixing0 --link "GitHub Project Publisher" --expect-url https://github.com/ZhangShixing0/publish-github-project/blob/main/README.en.md
+```
+
+使用 `--cover` 可以点击封面。如果演示应载入一组指定数据，可用 `--expect-text "#result-count" "42"` 检查目的页上的可见文字，将选择器和数值替换为实际要求。链接可打开但网址不符、页面数据不符或入口缺失时，指定落点检查退出码为 1。报告记录各端的结果。[英文参数说明](../skills/publish-github-project/references/readme-browser.md#check-a-specific-destination)
+
 ## 本地发布方案
 
 在大幅改写 README 或替换素材前，记录原有内容与本次任务范围。方案和基线保存到目标仓库之外，避免发布本地素材路径或私有原文：
@@ -127,7 +137,7 @@ python scripts/check.py
 浏览器检查器有单独的离线回归测试，从仓库根目录运行：
 
 ```sh
-node --test skills/publish-github-project/scripts/test_check_readme_browser.cjs
+node --test skills/publish-github-project/scripts/test_check_readme_browser.cjs skills/publish-github-project/scripts/test_readme_route.cjs
 ```
 
 Node.js 可以独立运行 URL、入口识别和结果状态测试。浏览器交互用例另需 Playwright 和浏览器，测试通过本地构造的页面核对点击与跳转。查看测试输出中的跳过项，再判断实际覆盖了哪些用例。

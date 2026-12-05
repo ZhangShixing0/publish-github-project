@@ -1,6 +1,6 @@
-# Check a public README in a browser
+# Check public GitHub links in a browser
 
-Use this for a GitHub repository URL when the user wants to see the page as a visitor or verify its links after publishing. The check opens the rendered README in a desktop browser and an emulated touch viewport. It captures the README and attempts the language switch, linked cover and text demo entry as separate actions.
+The checker opens a signed-out desktop browser and an emulated mobile touch viewport. Give it a public repository URL to inspect the README's language switch, cover and demo link. To follow a particular reader's path from a profile or README, supply the expected destination as well.
 
 ## Run the check
 
@@ -33,8 +33,24 @@ node scripts/check_readme_browser.cjs https://github.com/OWNER/REPO --out ../rea
 
 When working from a source checkout, prefix the script path with `skills/publish-github-project/`. GitHub and GitHub Pages are covered by default. For a demo hosted on another public domain, review its intended destination and add `--allow-host demo.example.org` with the actual hostname. Repeat the option for additional required public hosts.
 
+## Check a specific destination
+
+Start on a GitHub profile, a repository's main page, or a rendered README file under `/blob/`. Choose a named link with `--link` and its exact visible text, or choose the README cover with `--cover`. Set `--expect-url` to the full destination the author intends. Replace the example names and URLs below with the actual ones.
+
+```shell
+node scripts/check_readme_browser.cjs https://github.com/OWNER --link "Project name" --expect-url https://github.com/OWNER/PROJECT/blob/main/README.en.md
+```
+
+If the demo should open with specific data already loaded, use `--expect-text` with a CSS selector and the exact visible text expected in that element. Repeat it to check more than one value.
+
+```shell
+node scripts/check_readme_browser.cjs https://github.com/OWNER/PROJECT --cover --expect-url "https://OWNER.github.io/PROJECT/?sample=example" --expect-text "#result-count" "42"
+```
+
+The destination check compares the observed URL, including the query string and fragment, with the expected URL. Use the intended landing URL after redirects. Text checks match visible content with whitespace normalized. To test what happens when a reader changes a filter or presses a button inside the destination, perform the interaction separately.
+
 ## Read the evidence
 
-Open `desktop-readme.png` and `mobile-readme.png` to inspect the README at each viewport. Read `report.json` to see what each action reached. A missing language switch, a cover that only opens an image or a destination outside the allowed hosts can produce a partial report. Exit status 0 includes these partial runs. A failed check or execution error exits with status 1.
+Open `desktop-readme.png` and `mobile-readme.png` to see the source at each viewport. In a specific-destination check, look in `report.json` for the observed URL and the outcome of each requested text check. When a destination page was reached, the run also saves its screenshot. A wrong destination, missing link or unmet text check exits with status 1, including when the wrong page returned HTTP 200.
 
-For a functional claim about the demo itself, test the user-visible interaction separately, such as switching a filter and comparing the before/after totals. Retrieving the correct destination establishes that the link opened. It takes an interaction with the destination to establish what the product did there.
+In a repository survey, the report records what the language, cover and demo entries opened. A missing entry, an image-only cover or a destination outside the allowed hosts can yield a partial report with exit status 0. Read the individual results. Failed checks and execution errors exit with status 1.
