@@ -69,17 +69,24 @@ Use a flowchart for role handoffs and an architecture diagram for component rela
 
 ### 1. Install the skill
 
-Send this in Codex:
+From the project you want to publish, run:
 
-```text
-Use $skill-installer to install the skill in this repository:
-https://github.com/ZhangShixing0/publish-github-project/tree/main/skills/publish-github-project
+```sh
+npx skills add ZhangShixing0/publish-github-project --skill publish-github-project -a codex
 ```
 
-After installation, invoke `publish-github-project` in your next turn. The offline checks use **Python 3.10+ and Git** with no third-party Python packages. GitHub API verification also requires an authenticated `gh`. The optional browser check uses Node.js 20+, Playwright and Chromium or Edge. [Browser setup and usage](skills/publish-github-project/references/readme-browser.md)
+Choose a project-level installation. Open the project in Codex and try:
+
+```text
+Use $publish-github-project to show me which files would become public if I published this repository.
+```
+
+The offline checks use **Python 3.10+ and Git** with no third-party Python packages. GitHub API verification also requires an authenticated `gh`. The optional browser check uses Node.js 20+, Playwright and Chromium or Edge. [Browser setup and usage](skills/publish-github-project/references/readme-browser.md)
 
 <details>
 <summary><strong>Manual installation or updating an existing copy</strong></summary>
+
+To install from Codex, ask `$skill-installer` to install [the skill directory](https://github.com/ZhangShixing0/publish-github-project/tree/main/skills/publish-github-project).
 
 Copy the complete [skills/publish-github-project](skills/publish-github-project) folder into your project's `.agents/skills/` directory, including the instructions, scripts, templates, license, and version files.
 

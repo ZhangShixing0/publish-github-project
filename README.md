@@ -69,17 +69,24 @@ GitHub Project Publisher 把这些工作连接起来：**理解项目 → 整理
 
 ### 1. 安装 Skill
 
-在 Codex 中发送：
+在要发布的项目目录中运行：
 
-```text
-使用 $skill-installer 安装这个仓库中的 skill：
-https://github.com/ZhangShixing0/publish-github-project/tree/main/skills/publish-github-project
+```sh
+npx skills add ZhangShixing0/publish-github-project --skill publish-github-project -a codex
 ```
 
-安装完成后，在下一轮对话中调用 `publish-github-project`。离线检查使用 **Python 3.10+ 和 Git**，Python 脚本只依赖标准库。GitHub API 核对需要已授权的 `gh`。浏览器点验另用 Node.js 20+、Playwright 和 Chromium 或 Edge。[浏览器依赖与用法](docs/checks.md#公开-readme-浏览器验收)
+选择安装到当前项目，在 Codex 里打开项目后可以先问：
+
+```text
+用 $publish-github-project 看一下，如果我公开这个仓库，哪些文件会一起发布？
+```
+
+离线检查使用 **Python 3.10+ 和 Git**，Python 脚本只依赖标准库。GitHub API 核对需要已授权的 `gh`。浏览器点验另用 Node.js 20+、Playwright 和 Chromium 或 Edge。[浏览器依赖与用法](docs/checks.md#公开-readme-浏览器验收)
 
 <details>
 <summary><strong>手动安装或更新已有版本</strong></summary>
+
+也可以在 Codex 中让 `$skill-installer` 安装[本仓库的技能目录](https://github.com/ZhangShixing0/publish-github-project/tree/main/skills/publish-github-project)。
 
 将完整的 [skills/publish-github-project](skills/publish-github-project) 文件夹复制到目标项目的 `.agents/skills/` 下，保留说明、脚本、模板、许可证及版本文件。
 
