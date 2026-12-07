@@ -1,6 +1,6 @@
 # 检查脚本与发布方案
 
-从本仓库根目录执行；将示例路径替换为目标 Git 仓库的实际路径。运行环境为 Python 3.10+、Git，GitHub API 模式额外需要已授权的 `gh`。
+从本仓库根目录执行。将示例路径替换为目标 Git 仓库的实际路径。运行环境为 Python 3.10+、Git。远端提交的 GitHub API 验证模式额外需要已授权的 `gh`。
 
 ## 1. 发布文件审计
 
@@ -90,6 +90,19 @@ node skills/publish-github-project/scripts/check_readme_browser.cjs https://gith
 ```
 
 使用 `--cover` 可以点击封面。如果演示应载入一组指定数据，可用 `--expect-text "#result-count" "42"` 检查目的页上的可见文字，将选择器和数值替换为实际要求。链接可打开但网址不符、页面数据不符或入口缺失时，指定落点检查退出码为 1。报告记录各端的结果。[英文参数说明](../skills/publish-github-project/references/readme-browser.md#check-a-specific-destination)
+
+## 按用途搜索验收
+
+用读者会输入的任务词搜索公开仓库。已有仓库先记下当前简介和 topics，再运行第一条命令保存基线。调整简介和 topics 并从 GitHub 确认新值后，再运行第二条。把 `OWNER/REPO` 和查询词换成实际值，输出写到仓库外。
+
+```sh
+python skills/publish-github-project/scripts/check_purpose_search.py before OWNER/REPO --query "检查 README 链接" --query "check readme links" --out ../search-before.json
+python skills/publish-github-project/scripts/check_purpose_search.py after --baseline ../search-before.json --out ../search-after.json
+```
+
+默认使用匿名 GitHub 仓库搜索。如果需要调用已登录的 GitHub CLI，首次运行时添加 `--transport gh`，前后使用同一账号。复搜沿用基线中的仓库、原词和访问方式。登录后若搜到该账号可见的非公开仓库，报告会计入其位置并隐藏名称。
+
+每个词按默认相关性查第一页，最多 100 条。报告列出 UTC 时间、搜索入口、结果总数、实查条数和从 1 起算的名次。完整请求中未出现时，报告会标出实查范围。遇到限流、请求失败或部分结果，应说明本次能确认到哪一步。如果怀疑索引还在更新，可以稍后用同一基线另存一次结果。
 
 ## 本地发布方案
 

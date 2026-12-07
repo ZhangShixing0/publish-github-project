@@ -36,3 +36,22 @@ gh repo view OWNER/REPO --json name,isPrivate,defaultBranchRef,description,homep
 ```
 
 The final report should include the repository URL, visibility, default branch, description, topics, and remote commit SHA. If remote Git transport is unavailable but the GitHub API responds, use the API as evidence and state the transport limitation.
+
+## Search by purpose
+
+Use the words someone might type when they know the job they need done. Keep queries supplied by the user verbatim. When choosing queries yourself, use the task and the terms its audience uses. Include both languages when the project serves both audiences. Leave out the owner, repository name and search qualifiers that would give away the answer.
+
+1. For an existing public repository, save its current description and topics, then run `before` while those fields are still live. For a new public repository, take the first measurement after publication and label it as the initial observation.
+2. For an authorized metadata change, work the relevant task or output into the description and choose topics for features the project actually provides. Read both fields back from GitHub.
+3. Run `after` with the saved baseline, using the same search access. It reuses the repository and queries in the same order. Save the two files outside the published tree.
+
+From the root of this skill, substitute the public repository and your reader's queries. Run the second command after the change.
+
+```sh
+python scripts/check_purpose_search.py before OWNER/REPO --query "检查 README 链接" --query "check readme links" --out ../search-before.json
+python scripts/check_purpose_search.py after --baseline ../search-before.json --out ../search-after.json
+```
+
+The default request is anonymous. To use an authenticated GitHub CLI session, add `--transport gh` when creating the baseline and use the same account for the follow-up. Signed-in results can include repositories visible to that account. The report counts their positions and withholds nonpublic names.
+
+Compare each query separately. The search uses GitHub's repository search API with its default Best match order and inspects the first 100 results. Report the timestamp, total matches, number inspected, and the repository's one-based position when returned. If the repository was absent, give the number of results inspected. A request error or incomplete response limits what can be concluded. If indexing may still be catching up, preserve the immediate result and write any later run to a new file. An observed change in position alone does not establish which field caused it, search volume, or impact on stars.

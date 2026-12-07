@@ -10,7 +10,7 @@
 
 [Why](#the-problem) · [Deliverables](#what-you-get) · [Workflow](#workflow) · [Start](#quick-start) · [See the release check](#check-this-repository-after-publication)
 
-[![Version 0.4.0](docs/badges/version.svg)](CHANGELOG.md)
+[![Version 0.5.0](docs/badges/version.svg)](CHANGELOG.md)
 [![Codex Skill](docs/badges/codex.svg)](skills/publish-github-project/SKILL.md)
 [![Python 3.10+](docs/badges/python.svg)](docs/checks.md)
 [![License MIT](docs/badges/license.svg)](LICENSE)
@@ -38,7 +38,7 @@ GitHub Project Publisher connects these tasks: **understand the project → orga
 | **A clear README** | The purpose, problem, actual results, core workflow, and shortest path to getting started; consistent badges and optional Chinese/English editions |
 | **Media suited to the project** | Real product screenshots, a diagram that explains collaboration, or a concrete command/input-output example; a viewing entry point when a video is available |
 | **A reviewable publication scope** | Candidate files, privacy findings, the final changes, and anything that still needs checking |
-| **Complete repository entry points** | A confirmed description and topics, plus existing demo or documentation links |
+| **Repository discovery** | A description, topics, and existing demo or documentation links. When you revise search terms, see where the repository appears for each reader query |
 | **An explicit publication result** | Repository or PR links, commit and file verification, and the actual status of CI, page, and media checks |
 
 Updates preserve the original explanation of value, responsibilities, and essential handoffs. Media replacements distinguish the source file, published version, and old references. **A better-looking page should keep the information that matters.**
@@ -81,7 +81,7 @@ Choose a project-level installation. Open the project in Codex and try:
 Use $publish-github-project to show me which files would become public if I published this repository.
 ```
 
-The offline checks use **Python 3.10+ and Git** with no third-party Python packages. GitHub API verification also requires an authenticated `gh`. The optional browser check uses Node.js 20+, Playwright and Chromium or Edge. [Browser setup and usage](skills/publish-github-project/references/readme-browser.md)
+The offline checks use **Python 3.10+ and Git** with no third-party Python packages. Repository search can run anonymously. Verifying a remote commit via the GitHub API requires an authenticated `gh`. The optional browser check uses Node.js 20+, Playwright and Chromium or Edge. [Browser setup and usage](skills/publish-github-project/references/readme-browser.md)
 
 <details>
 <summary><strong>Manual installation or updating an existing copy</strong></summary>
@@ -111,6 +111,16 @@ Use $publish-github-project to redesign this repository's README.
 Preserve useful project explanations, role responsibilities, and workflows.
 Use visuals supported by the actual implementation, and show the result through a branch and draft PR.
 ```
+
+**Can someone find my project if they only know what it does?**
+
+```text
+Use $publish-github-project to search GitHub for "检查 README 链接" and "check readme links".
+Record where my public repo appears. Update its description and topics, then run the same
+searches and show me the rankings side by side.
+```
+
+Choose queries in your readers’ words. For each query, the skill checks up to 100 repositories in GitHub's default Best match order. If yours is missing, the report shows how many results it checked. [Run and interpret the search check](skills/publish-github-project/references/repository-metadata.md#search-by-purpose)
 
 **Test a published README as a visitor**
 

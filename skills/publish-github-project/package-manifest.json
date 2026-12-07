@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.4.0",
+  "version": "0.5.0",
   "files": {
     "agents/openai.yaml": "22fd59847e0a81bc4c39fdc228b19847dbef1fc766af4f282959119e15494824",
     "assets/readme-template.md": "710de2b905523814ff6081d8e645ab177814bcd5e33c2de33a65aa8efd3899fb",
@@ -14,8 +14,9 @@
     "references/readme-languages.md": "d9118e0d12678a08799316b47a48011bb0ca17bceb3673d2a83c8f7f67b9a9bf",
     "references/readme-style.md": "8a683b979423577fab763fa1802bc9f344d066d6b5b058bc7b8072d98e3eeda0",
     "references/readme-visual-design.md": "bf1464d1bfde13dccca92f3540c1fdda822e579816ca72dcf45e07490bc7d12b",
-    "references/repository-metadata.md": "cb0d26dd67ee8083415818fd5db8beea26b830ded5c5dc3fe3446c59077d33c0",
+    "references/repository-metadata.md": "28f39d47c2d2cd6e09ed120b375413e4c1296c232b695863298c25a0a31c4170",
     "scripts/audit_repository.py": "866b1485d3a50da8e7926744f9bc2db6883cf73cdef65d05bb0185e36ace3186",
+    "scripts/check_purpose_search.py": "9e0321a2204477460957093769c872503c6fec6194f242f5758d0cc7900a0018",
     "scripts/check_readme_browser.cjs": "bf4860b18de8a8e0e412bd2bc4047b5efa0666c5d437ce46d6b4311bb008b343",
     "scripts/publication_plan.py": "b09d07b629bc311928eaa0ccefeb1a97eef5143c575644251bdbc3e53d597f91",
     "scripts/readme_content.py": "885aac02661eaa63aba02f5848cf619acf3fd83bcdd32897b13f24e8e16d2e16",
@@ -24,6 +25,7 @@
     "scripts/render_badges.py": "b755d79405ba998c31e5fa5337cdb8247e3e2d0ef10cb01cb9889e36483d82b1",
     "scripts/skill_package.py": "e440fca835195cf67db6577166419632867b558730de7d55f369070407f490db",
     "scripts/test_audit_repository.py": "9ca1adc42ca28a4a38f6ae18fbc4658c4ae5c6fd79033321851cf44ddedc1076",
+    "scripts/test_check_purpose_search.py": "4d72052c11b449e314e8a7f912f52a335e2882458568002132c77d1947137858",
     "scripts/test_check_readme_browser.cjs": "757eae8128947e6662d76de92c19f9a33af8b0a51f9ac44ec416b8f8f31eab1a",
     "scripts/test_publication_plan.py": "54e35a1dfc43de90a36272c4d737f1b63d24e3a242df47ad3e952e0b84ab12ca",
     "scripts/test_readme_route.cjs": "ce5eb228d3e18ac3fb95f5ea56fdb0b4e8c24d32fdc9a89d77d72919378d47ad",
@@ -32,7 +34,7 @@
     "scripts/test_verify_remote.py": "8f8bd3a868b35ad13289ae3f1ea65430b3a077e6814b5045bb23bbc0a9d49096",
     "scripts/verify_project.py": "45bd7c31f290eeb7e053a98709497283a8bddccb7bb32ad02b3e95c53f31bc47",
     "scripts/verify_remote.py": "2a5e8a78b7c2d0673908591904ac7602ef55dd2700f4d339373b2f8c42ed93dd",
-    "SKILL.md": "4c66703f2a4f44e2b3e8aad34c2517e99626522d8207a5c2b3b2f552dbc4dc73",
-    "VERSION": "40b8eb4000a913a7791090535f291d3d369874162a89ef3c9e3d4e887a1b9e79"
+    "SKILL.md": "415b7d95f212bb474a4914234f20fb3e07cd3190af79dddcc2e4ef1ca8d8fe07",
+    "VERSION": "a0ad50640139a524f86591157145bf1d4674ea9c065bfea21558f0f7b04430c8"
   }
 }

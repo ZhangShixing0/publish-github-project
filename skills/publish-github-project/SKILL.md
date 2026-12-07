@@ -1,6 +1,6 @@
 ---
 name: publish-github-project
-description: Publish a local codebase on GitHub, prepare its README and metadata, or follow a public profile or README link on desktop and mobile to verify its destination. Use when the user asks to 整理项目并上传 GitHub, 发布仓库, 设计、优化或重写 README, 增加 README Hero/版本入口/架构图, 补齐安全与贡献文档, 检查密钥或截图缓存后发布, 从个人主页或 README 实际点进链接核对目的页, or verify that a GitHub repository can be reproduced from scratch.
+description: Publish a local codebase on GitHub, prepare its README and metadata, check whether readers can find it by purpose, or follow a public profile or README link on desktop and mobile to verify its destination. Use when the user asks to 整理项目并上传 GitHub, 发布仓库, 按用途搜索验收, 设计、优化或重写 README, 增加 README Hero/版本入口/架构图, 补齐安全与贡献文档, 检查密钥或截图缓存后发布, 从个人主页或 README 实际点进链接核对目的页, or verify that a GitHub repository can be reproduced from scratch.
 ---
 
 # Publish GitHub Project
@@ -12,6 +12,8 @@ Build from codebase evidence, not generic marketing copy. Preserve user work, ma
 Choose the scope first. For an established repository receiving a README, media, or metadata update, read `references/focused-updates.md` and preserve the accepted presentation and unrelated files. Use the full workflow for initial publication, broad restructuring, or changes to runtime behavior. When a product showcase needs screenshots or video, read `references/project-media.md`: proactively capture a runnable product when suitable screenshots are missing; omit unavailable video unless the user requires it.
 
 For a request to check a shared link, take the expected destination from the user's request or the project's published instructions. Follow [the browser check](references/readme-browser.md) to click the named link or cover on both desktop and emulated mobile. Supply an expected URL and, when the destination must open in a particular state, visible text to check there. Report the observed destination and any failed checks. If the user wants a general survey of a repository README, run `node scripts/check_readme_browser.cjs <github-repo-url>` to inspect the language, cover and demo entries. For a control such as a filter, exercise it on the destination page and record its effect separately.
+
+For a first public release, record where the repository appears for a reader's task once it is publicly searchable. For a discoverability update to an existing public repository, capture the reader's original queries **before** changing its description or topics. Read the new fields back from GitHub, rerun the saved queries, and report the observed positions, including any misses. Follow the [purpose-search check](references/repository-metadata.md#search-by-purpose).
 
 For initial publication, substantive README redesigns, or media replacement, read `references/publication-plan.md`. Before editing, capture a local baseline and choose an app/tool/skill reading path, preservation mapping and diagram decision. Keep records outside the published tree; routine typo/link/metadata fixes do not need this machinery.
 

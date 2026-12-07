@@ -1,5 +1,9 @@
 # 更新记录
 
+## 0.5.0 — 2026-12-06
+
+- 新增按用途搜索验收。调整公开仓库简介和 topics 前，用读者会输入的词保存 GitHub 仓库搜索结果；改完后从基线读取原词复搜，逐词记录实际名次或未命中的范围。[命令与结果解读](skills/publish-github-project/references/repository-metadata.md#search-by-purpose)
+
 ## 0.4.0 — 2026-12-04
 
 - 从公开 GitHub 个人主页、仓库首页或 README 文件页出发，指定要点击的文字或封面。助手在桌面和手机触控模拟中分别点击，对照预期网址核对实际落点。
