@@ -10,7 +10,7 @@
 
 [Why](#the-problem) · [Deliverables](#what-you-get) · [Workflow](#workflow) · [Start](#quick-start) · [See the release check](#check-this-repository-after-publication)
 
-[![Version 0.5.0](docs/badges/version.svg)](CHANGELOG.md)
+[![Version 0.6.0](docs/badges/version.svg)](CHANGELOG.md)
 [![Codex Skill](docs/badges/codex.svg)](skills/publish-github-project/SKILL.md)
 [![Python 3.10+](docs/badges/python.svg)](docs/checks.md)
 [![License MIT](docs/badges/license.svg)](LICENSE)
@@ -35,7 +35,7 @@ GitHub Project Publisher connects these tasks: **understand the project → orga
 
 | Deliverable | What readers or maintainers gain |
 | --- | --- |
-| **A clear README** | The purpose, problem, actual results, core workflow, and shortest path to getting started; consistent badges and optional Chinese/English editions |
+| **A clear README** | The purpose, problem, actual results, core workflow, and shortest path to getting started; public launches default to Chinese and English entry points, core instructions and localized illustrations |
 | **Media suited to the project** | Real product screenshots, a diagram that explains collaboration, or a concrete command/input-output example; a viewing entry point when a video is available |
 | **A reviewable publication scope** | Candidate files, privacy findings, the final changes, and anything that still needs checking |
 | **Repository discovery** | A description, topics, and existing demo or documentation links. When you revise search terms, see where the repository appears for each reader query |
@@ -120,7 +120,7 @@ Record where my public repo appears. Update its description and topics, then run
 searches and show me the rankings side by side.
 ```
 
-Choose queries in your readers’ words. For each query, the skill checks up to 100 repositories in GitHub's default Best match order. If yours is missing, the report shows how many results it checked. [Run and interpret the search check](skills/publish-github-project/references/repository-metadata.md#search-by-purpose)
+The example checks a narrow set. A full public launch uses at least ten reader queries spanning tasks, tools and symptoms in the audience’s languages. For each query, the skill checks up to 100 repositories in GitHub's default Best match order. The report includes new matches, losses, rank drops, misses and inconclusive requests. [Run and interpret the search check](skills/publish-github-project/references/repository-metadata.md#search-by-purpose)
 
 **Test a published README as a visitor**
 

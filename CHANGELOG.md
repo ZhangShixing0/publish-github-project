@@ -1,5 +1,11 @@
 # 更新记录
 
+## 0.6.0 — 2026-12-08
+
+- 公开首发和完整改版默认提供中文、英文 README 和可走通的核心教程，按项目选封面与正文配图。用户指定语言、受众和局部更新范围优先。
+- `verify_project.py --paired-readme` 检查标题下双向相对链接。发布后分别点击桌面和手机入口，核对两种语言的图片、跳转和教程。
+- 完整搜索验收默认使用至少 10 组读者用词。`check_purpose_search.py before --full-review` 检查数量，复搜报告新增、丢失、升降、两次未命中及证据不足。保留小范围查询和旧基线回放。
+
 ## 0.5.0 — 2026-12-06
 
 - 新增按用途搜索验收。调整公开仓库简介和 topics 前，用读者会输入的词保存 GitHub 仓库搜索结果；改完后从基线读取原词复搜，逐词记录实际名次或未命中的范围。[命令与结果解读](skills/publish-github-project/references/repository-metadata.md#search-by-purpose)

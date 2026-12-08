@@ -128,6 +128,21 @@ class HeaderTests(unittest.TestCase):
         result = self.cli(document,"--visual","--readme","README.en.md")
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
 
+    def test_paired_readme_checks_both_directions_and_ignores_example_links(self):
+        switch = "**[简体中文](README.md)** · [English](./README.en.md)"
+        primary = self.document().replace(self.TITLE, self.TITLE + "\n\n" + switch)
+        peer = self.root / "README.en.md"
+        flags = ("--visual", "--paired-readme", peer.name)
+        self.assertNotEqual(self.cli(primary, *flags).returncode, 0)
+        peer.write_text("<h1>Guide</h1>\n\n" + switch, encoding="utf-8")
+        self.assertEqual(self.cli(primary, *flags).returncode, 0)
+        for fake in ("<!-- " + switch + " -->", "```md\n" + switch + "\n```",
+                     switch.replace("README.md)", "README.fr.md)"), "Introduction\n\n" + switch):
+            peer.write_text("# Guide\n\n" + fake, encoding="utf-8")
+            result = self.cli(primary, *flags)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("README.en.md", result.stdout)
+
     def test_language_row_cannot_replace_navigation_or_move_to_bottom(self):
         languages = "[简体中文](README.md) · [English](README.en.md)"
         for parts in (

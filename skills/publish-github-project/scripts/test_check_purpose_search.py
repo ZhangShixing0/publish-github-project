@@ -22,6 +22,27 @@ class PurposeSearchTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             return search.main(args)
 
+    def test_full_review_counts_distinct_queries_before_network_access(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(search, "fetch", return_value=page([])) as fetch:
+            args = ["before", "o/r", "--full-review", "--out", str(Path(tmp) / "before.json")]
+            for i in range(9):
+                args.extend(["--query", f"Task {i}"])
+            self.assertEqual(self.invoke(args + ["--query", "  TASK   0 "]), 2)
+            fetch.assert_not_called()
+            self.assertEqual(self.invoke(args + ["--query", "中文任务"]), 0)
+            self.assertEqual(fetch.call_count, 10)
+
+    def test_coverage_distinguishes_losses_rank_drops_and_unmeasured_queries(self):
+        rows = [
+            {"before": {"status": "found"}, "status": "not_found", "rank_gain": None},
+            {"before": {"status": "found"}, "status": "found", "rank_gain": -2},
+            {"before": {"status": "not_found"}, "status": "found", "rank_gain": None},
+            {"before": {"status": "found"}, "status": "error", "rank_gain": None},
+        ]
+        self.assertIn("2/3 measured", search.coverage(rows))
+        self.assertEqual(search.comparison(rows),
+                         "new=1, lost=1, higher=0, lower=1, unchanged=0, absent_both=0, inconclusive=1")
+
     def test_baseline_replay_uses_identical_literal_queries_and_transport(self):
         queries = ["小红书 多关键词 搜索", "xiaohongshu keyword search"]
         rows = [page(["one/a", "Owner/Tool"]), page([]), page(["owner/tool"]), page(["another/tool"])]

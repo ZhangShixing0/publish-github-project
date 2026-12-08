@@ -41,9 +41,13 @@ The final report should include the repository URL, visibility, default branch, 
 
 Use the words someone might type when they know the job they need done. Keep queries supplied by the user verbatim. When choosing queries yourself, use the task and the terms its audience uses. Include both languages when the project serves both audiences. Leave out the owner, repository name and search qualifiers that would give away the answer.
 
+For full public discovery checks, prepare at least ten distinct queries. Cover tasks a newcomer might type, platform or tool names, and specific failures or desired results. Include both languages for bilingual audiences. Keep any user-supplied wording verbatim. Avoid filling the set with phrases copied from About. GitHub repository search normally considers name, description and topics. README text requires an explicit qualifier. [GitHub search scope](https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories)
+
 1. For an existing public repository, save its current description and topics, then run `before` while those fields are still live. For a new public repository, take the first measurement after publication and label it as the initial observation.
 2. For an authorized metadata change, work the relevant task or output into the description and choose topics for features the project actually provides. Read both fields back from GitHub.
 3. Run `after` with the saved baseline, using the same search access. It reuses the repository and queries in the same order. Save the two files outside the published tree.
+
+The example below demonstrates a focused two-query check. For a full review, add `--full-review` to `before` and repeat `--query` for all ten or more terms. The flag normalizes whitespace and case only to count distinct inputs. The saved queries retain their exact spelling. Anonymous requests may be throttled. Keep partial records and repeat inconclusive runs after the limit resets, or choose the same signed-in access for a fresh pair.
 
 From the root of this skill, substitute the public repository and your reader's queries. Run the second command after the change.
 
@@ -55,3 +59,7 @@ python scripts/check_purpose_search.py after --baseline ../search-before.json --
 The default request is anonymous. To use an authenticated GitHub CLI session, add `--transport gh` when creating the baseline and use the same account for the follow-up. Signed-in results can include repositories visible to that account. The report counts their positions and withholds nonpublic names.
 
 Compare each query separately. The search uses GitHub's repository search API with its default Best match order and inspects the first 100 results. Report the timestamp, total matches, number inspected, and the repository's one-based position when returned. If the repository was absent, give the number of results inspected. A request error or incomplete response limits what can be concluded. If indexing may still be catching up, preserve the immediate result and write any later run to a new file. An observed change in position alone does not establish which field caused it, search volume, or impact on stars.
+
+Report coverage as hits over conclusively measured queries, with incomplete counts alongside. Keep zero matches, absence among all results and absence in the first 100 distinct. Only compare numerical ranks for terms found in both runs. Highlight regressions as well as gains. A sole match says little about broad discovery.
+
+If priority terms miss, compare their intent with actual project capabilities and the live description and topics. Suggest the smallest truthful wording improvement. Apply it within existing authorization, verify the fields and replay the same baseline into a fresh file. If indexing is still changing, preserve each observation with its timestamp. Stop when remaining gaps reflect scope, unavailable evidence or lack of authority. Avoid repeated metadata churn for ranking alone.

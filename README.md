@@ -10,7 +10,7 @@
 
 [价值](#项目解决什么问题) · [交付](#你会得到什么) · [流程](#工作流程) · [上手](#快速开始) · [查看发布检查](#用本仓库做一次发布检查)
 
-[![Version 0.5.0](docs/badges/version.svg)](CHANGELOG.md)
+[![Version 0.6.0](docs/badges/version.svg)](CHANGELOG.md)
 [![Codex Skill](docs/badges/codex.svg)](skills/publish-github-project/SKILL.md)
 [![Python 3.10+](docs/badges/python.svg)](docs/checks.md)
 [![License MIT](docs/badges/license.svg)](LICENSE)
@@ -35,7 +35,7 @@ GitHub Project Publisher 把这些工作连接起来：**理解项目 → 整理
 
 | 交付内容 | 读者或维护者能获得什么 |
 | --- | --- |
-| **一页清晰的 README** | 项目定位、解决的问题、实际效果、核心流程和最短上手路径；统一徽章样式，可按需提供中英双版本 |
+| **一页清晰的 README** | 项目定位、解决的问题、实际效果、核心流程和最短上手路径；公开首发默认提供中英文入口、核心教程和对应配图 |
 | **适合项目的展示素材** | 真实产品截图、解释协作的流程图，或清楚的命令输入输出示例；有视频时整理播放入口 |
 | **可复核的发布范围** | 候选文件、隐私发现、最终提交内容与需要进一步核对的事项 |
 | **完整的仓库入口** | 简介、主题标签和已有的演示或文档入口。调整搜索用词时，还能看到读者按用途搜索时项目排第几 |
@@ -119,7 +119,7 @@ npx skills add ZhangShixing0/publish-github-project --skill publish-github-proje
 记下我的公开仓库排第几。再调整简介和 topics，用原词复搜，把两次结果并排给我看。
 ```
 
-把示例词换成你的读者会输入的词。助手按 GitHub 默认相关性检查每个词的前 100 个仓库，搜不到时也会告诉你实际查了多少条。[按用途搜索的命令与结果解读](docs/checks.md#按用途搜索验收)
+上面演示只查指定词。完整公开发布默认至少查 10 组读者用词，兼顾中英文任务、平台和故障现象。助手按 GitHub 默认相关性检查每个词的前 100 个仓库，逐词保留新增、下降、未命中和无法判断的结果。[按用途搜索的命令与结果解读](docs/checks.md#按用途搜索验收)
 
 **检查已发布的 README**
 

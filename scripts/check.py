@@ -28,7 +28,7 @@ def main():
     if not result.wasSuccessful():
         return 1
     for name, flags in (
-        ("verify_project.py", ["--strict", "--visual"]),
+        ("verify_project.py", ["--strict", "--visual", "--paired-readme", "README.en.md"]),
         ("verify_project.py", ["--strict", "--visual", "--readme", "README.en.md"]),
         ("audit_repository.py", []),
     ):

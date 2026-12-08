@@ -12,7 +12,7 @@ Keep these five elements in one centered identity block, in this order:
 4. One quick-navigation paragraph, normally three to five useful links.
 5. One badge paragraph, normally two to five verified, nonredundant badges.
 
-When multiple README languages are requested, insert one centered language-switch paragraph immediately after the H1. The five core elements retain their relative order. Each edition normally displays its own title; language editions do not imply a stacked bilingual heading. Keep a specifically requested bilingual title within one H1. See `readme-languages.md` for examples and translation checks.
+For the default public bilingual editions and other multilingual projects, insert one centered language-switch paragraph immediately after the H1. The five core elements retain their relative order. Each edition normally displays its own title; language editions do not imply a stacked bilingual heading. Keep a specifically requested bilingual title within one H1. See `readme-languages.md` for examples and translation checks.
 
 Close the centered block before any maturity/scope callout or body content. Paragraphs, tables, commands, and detailed explanations in the body stay left aligned. Add a callout only for a material limitation; never invent a limitation to fill the template.
 

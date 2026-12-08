@@ -91,7 +91,20 @@ node skills/publish-github-project/scripts/check_readme_browser.cjs https://gith
 
 使用 `--cover` 可以点击封面。如果演示应载入一组指定数据，可用 `--expect-text "#result-count" "42"` 检查目的页上的可见文字，将选择器和数值替换为实际要求。链接可打开但网址不符、页面数据不符或入口缺失时，指定落点检查退出码为 1。报告记录各端的结果。[英文参数说明](../skills/publish-github-project/references/readme-browser.md#check-a-specific-destination)
 
+## 公开发布的双语和配图验收
+
+公开首发或完整改版时，默认准备中英文首页和能够完成核心任务的教程。把语言切换放在标题下面。为容易出错的步骤配图，检查文字、图例和手机可读性。按用户指定的语言或局部范围调整。分别运行以下命令，检查两个页面以及双向链接。
+
+```sh
+python skills/publish-github-project/scripts/verify_project.py . --strict --visual --paired-readme README.en.md
+python skills/publish-github-project/scripts/verify_project.py . --strict --visual --readme README.en.md --paired-readme README.md
+```
+
+发布后从两种语言各点一次切换，打开对应教程。桌面和模拟手机都要确认落点、图片加载、浅色和深色可读性。逐项标明实测范围。
+
 ## 按用途搜索验收
+
+下面演示两词的局部检查。完整验收给 `before` 增加 `--full-review`，至少提供 10 个不同的 `--query`，覆盖读者常用语言、宽泛任务、具体工具与故障。比较时同时列出排名下降、未命中范围及请求失败。优先词仍搜不到时，在授权范围内修订真实描述并用原词复测。保留每轮时间与原始结果。
 
 用读者会输入的任务词搜索公开仓库。已有仓库先记下当前简介和 topics，再运行第一条命令保存基线。调整简介和 topics 并从 GitHub 确认新值后，再运行第二条。把 `OWNER/REPO` 和查询词换成实际值，输出写到仓库外。
 

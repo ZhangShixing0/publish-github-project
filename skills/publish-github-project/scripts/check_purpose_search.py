@@ -125,6 +125,39 @@ def validate_inputs(repository: str, queries: list[str]) -> None:
         raise ValueError("Each purpose query should occur once.")
 
 
+def validate_full_review(queries: list[str]) -> None:
+    distinct = {" ".join(query.casefold().split()) for query in queries}
+    if len(distinct) < 10:
+        raise ValueError("A full public review needs at least 10 distinct reader queries. Use a focused check for a smaller requested set.")
+
+
+def coverage(rows: list[dict]) -> str:
+    measured = sum(row["status"] in COMPLETE for row in rows)
+    found = sum(row["status"] == "found" for row in rows)
+    return f"{found}/{measured} measured queries returned the repository, {len(rows) - measured} inconclusive"
+
+
+def comparison(rows: list[dict]) -> str:
+    counts = dict(new=0, lost=0, higher=0, lower=0, unchanged=0, absent_both=0, inconclusive=0)
+    for row in rows:
+        old = row["before"]["status"]
+        new = row["status"]
+        if old not in COMPLETE or new not in COMPLETE:
+            key = "inconclusive"
+        elif old != new:
+            key = "new" if new == "found" else "lost"
+        elif new == "not_found":
+            key = "absent_both"
+        elif row["rank_gain"] > 0:
+            key = "higher"
+        elif row["rank_gain"] < 0:
+            key = "lower"
+        else:
+            key = "unchanged"
+        counts[key] += 1
+    return ", ".join(f"{key}={value}" for key, value in counts.items())
+
+
 def read_baseline(path: Path) -> tuple[dict, str]:
     raw = path.read_bytes()
     data = json.loads(raw)
@@ -170,6 +203,8 @@ def main(argv: list[str] | None = None) -> int:
     before.add_argument("--query", required=True, action="append", help="Repeat for each literal search phrase.")
     before.add_argument("--transport", choices=("anonymous", "gh"), default="anonymous",
                         help="Anonymous public search (default) or search with the current gh account.")
+    before.add_argument("--full-review", action="store_true",
+                        help="Require at least ten distinct reader queries for a public launch or discovery review.")
     after = modes.add_parser("after", help="Repeat the searches recorded in a before snapshot.",
                              description="Replay the baseline and print before and after results side by side. "
                                          "For a gh baseline, sign in with the same GitHub account.")
@@ -185,6 +220,8 @@ def main(argv: list[str] | None = None) -> int:
             repository, queries = args.repository, args.query
             transport = args.transport
             validate_inputs(repository, queries)
+            if args.full_review:
+                validate_full_review(queries)
         else:
             baseline, digest = read_baseline(args.baseline)
             previous_rows = baseline["results"]
@@ -212,6 +249,10 @@ def main(argv: list[str] | None = None) -> int:
         if "before" in row:
             summary = f"before: {describe_result(row['before'])} → after: {summary}"
         print(f"{row['query']}: {summary}")
+    if previous_rows:
+        print("Before: " + coverage(previous_rows))
+        print("Paired results: " + comparison(results))
+    print("Current: " + coverage(results))
     print(f"Saved {args.out}")
     return int(any(row["status"] not in COMPLETE for row in results + previous_rows))
 

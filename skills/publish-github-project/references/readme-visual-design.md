@@ -18,6 +18,8 @@ Read `readme-header.md` for the canonical sequence, centered identity boundary, 
 
 Keep Release and Tags discoverable without requiring readers to understand GitHub navigation.
 
+For a public launch, choose one concrete reader decision for the tutorial illustration. Place it next to the relevant step and show the expected outcome in text. Localize labels where they carry instructions. A cover may link directly to the first task in the same language. Review each image after the browser has decoded it, including lazy-loaded figures. Check the smallest labels at phone width.
+
 ## 3. Build a useful Hero
 
 For a product showcase without usable screenshots, first follow `project-media.md` to capture the actual product when feasible. A Hero can complement those views or explain the workflow when capture is blocked; it must not imply that a designed interface is already implemented.

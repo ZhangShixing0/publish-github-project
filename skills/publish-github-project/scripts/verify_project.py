@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from readme_header import is_badge, opening_issues, semantic_h1_count
+from readme_header import is_badge, opening_issues, semantic_h1_count, switch_issues, without_comments
 from readme_content import has_content, sections, without_fenced_code
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -159,6 +159,8 @@ def main() -> int:
     parser.add_argument("--header-note", help="Concrete reason for preserving an explicit/accepted nondefault layout.")
     parser.add_argument("--plan", type=Path, help="Check a local publication plan, baseline preservation and versioned media.")
     parser.add_argument("--readme", type=Path, help="Check a specific repository-relative README, including a translated edition.")
+    parser.add_argument("--paired-readme", type=Path,
+                        help="Also require reciprocal language switches with this sibling README. Run the normal checks on both files separately.")
     args = parser.parse_args()
     if args.header_style == "preserve" and not (args.header_note or "").strip():
         parser.error("--header-style preserve requires --header-note with the actual layout/scope reason")
@@ -189,6 +191,15 @@ def main() -> int:
         if re.search(r"\{\{[A-Z0-9_ -]+\}\}|\[TODO(?::[^\]]*)?\]", text, re.I):
             errors.append("README contains template placeholders or TODO markers")
         visible_text = without_fenced_code(text)
+        if args.paired_readme:
+            partner = (root / args.paired_readme).resolve()
+            if (args.paired_readme.is_absolute() or partner.parent != readme.parent
+                    or partner == readme or not partner.is_file()):
+                errors.append("paired README must be a distinct existing sibling specified relative to the repository")
+            else:
+                peer_text = partner.read_text(encoding="utf-8-sig")
+                errors.extend(switch_issues(without_comments(visible_text), readme, partner))
+                errors.extend(switch_issues(without_comments(without_fenced_code(peer_text)), partner, readme))
         title_count = semantic_h1_count(visible_text)
         if title_count == 0:
             errors.append("README has no semantic H1 project title")

@@ -1,4 +1,4 @@
 interface:
   display_name: "成熟 GitHub 项目发布"
-  short_description: "发布 GitHub 项目，从个人主页或 README 点进链接核对落点"
-  default_prompt: "Use $publish-github-project to audit, design a polished evidence-based README, set and verify the approved GitHub repository metadata, and safely publish this project."
+  short_description: "发布中英文 GitHub 项目，核对配图、手机入口和读者搜索排名"
+  default_prompt: "Use $publish-github-project to audit, prepare the public bilingual reading path, cover, tutorial visuals and reader search checks, set and verify the approved GitHub repository metadata, and safely publish this project."

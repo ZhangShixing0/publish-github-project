@@ -36,19 +36,35 @@ def semantic_h1_count(text: str) -> int:
     return len(re.findall(r"(?im)^ {0,3}#\s+\S|<h1\b", text))
 
 
-def is_language_switch(block: str) -> bool:
+def language_targets(block: str) -> list[str]:
     """Recognize a separate row of relative README-language links."""
     targets = re.findall(r"(?<!!)\[[^\]]+\]\(([^)\s]+)\)", block)
     targets += re.findall(r"""<a\b[^>]*\bhref=["']([^"']+)["']""", block, re.I)
     if len(set(targets)) < 2:
-        return False
+        return []
     for target in targets:
         url = urlsplit(target)
         if url.scheme or url.netloc or url.query or url.fragment:
-            return False
+            return []
         if not re.fullmatch(r"README(?:[._-][A-Za-z0-9-]+)?\.md", Path(unquote(url.path)).name, re.I):
-            return False
-    return True
+            return []
+    return targets
+
+
+def is_language_switch(block: str) -> bool:
+    return bool(language_targets(block))
+
+
+def switch_issues(text: str, current: Path, other: Path) -> list[str]:
+    """Require a real relative switch directly after the title in each edition."""
+    title = re.search(r"(?im)^ {0,3}(?:#\s+.+|<h1\b[^>]*>.*?</h1>)\s*$", text)
+    if not title:
+        return [f"{current.name}: cannot locate the README title"]
+    first_block = re.split(r"\n\s*\n", text[title.end():].strip(), maxsplit=1)[0]
+    targets = {unquote(urlsplit(link).path).removeprefix("./") for link in language_targets(first_block)}
+    if not {current.name, other.name}.issubset(targets):
+        return [f"{current.name}: link both {current.name} and {other.name} directly below the title"]
+    return []
 
 
 class Alignment(HTMLParser):
